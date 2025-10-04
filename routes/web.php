@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/dashboard1',[PostController::class,'index'])->name('post.index');
+    Route::get('/create',[PostController::class,'create'])->name('post.create');
+    Route::post('/posts',[PostController::class,'store'])->name('post.store');
+    Route::delete('/delete/{id}',[PostController::class,'delete'])->name('post.delete');
+    Route::get('/posts/{id}/edit',[PostController::class,'edit'])->name('post.edit');
+    Route::put('/posts/{id}',[PostController::class,'update'])->name('post.udpate');
+
 });
+
 
 require __DIR__.'/auth.php';
